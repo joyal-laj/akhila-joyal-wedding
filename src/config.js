@@ -51,14 +51,16 @@ export const config = {
 
   // ---- RSVP ----------------------------------------------------------------
   rsvp: {
-    // Your WhatsApp number, international format. Visible to anyone viewing the site source.
-    whatsappNumber: "+91 7012738913",
+    // Who guests can send their RSVP / wish to on WhatsApp, and call.
+    // Numbers in international format. They are visible to anyone viewing the site source.
+    contacts: [
+      { name: "Joyal", whatsapp: "+91 7012738913", call: "+91 7012738913" },
+      { name: "Akhila", whatsapp: "+44 7824076215", call: "+44 7824076215" },
+    ],
     // Last moment RSVPs are accepted (India time).
     deadline: "2027-01-30T23:59:59+05:30",
     deadlineText: "30 January 2027",
     maxGuests: 10,
-    // "Prefer to call?" button for guests who don't use WhatsApp. "" hides it.
-    callNumber: "+91 7012738913",
     // Paste your Google Apps Script web-app URL here (see README). Leave "" to skip the Sheet backup.
     appsScriptUrl: "",
   },

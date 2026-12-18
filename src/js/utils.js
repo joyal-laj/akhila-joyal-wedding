@@ -46,8 +46,43 @@ export const shortDate = (iso) => {
 };
 
 // ---- WhatsApp ----
-export const waDigits = config.rsvp.whatsappNumber.replace(/\D/g, "");
-export const waLink = (text) => `https://wa.me/${waDigits}?text=${encodeURIComponent(text)}`;
+export const contacts = config.rsvp.contacts || [];
+const digits = (n) => String(n || "").replace(/\D/g, "");
+export const contactByName = (name) => contacts.find((c) => c.name === name) || contacts[0];
+export const waLink = (text, contact = contacts[0]) =>
+  `https://wa.me/${digits(contact.whatsapp)}?text=${encodeURIComponent(text)}`;
+export const telHref = (contact) => `tel:+${digits(contact.call)}`;
+
+/** "Send my reply to: Joyal / Akhila" choice, shared by the RSVP and wishes forms */
+export function sendToField(id, legend) {
+  if (contacts.length < 2) return null;
+  return h(
+    "fieldset",
+    { class: "fieldset", id: `f-${id}` },
+    h("legend", {}, legend, h("span", { class: "req", "aria-hidden": "true" }, " *")),
+    h(
+      "div",
+      { class: "pills", role: "radiogroup" },
+      contacts.map((c) =>
+        h("label", { class: "pill" }, h("input", { type: "radio", name: id, value: c.name }), h("span", {}, c.name)),
+      ),
+    ),
+    h("p", { class: "error", id: `${id}-err`, "aria-live": "polite" }),
+  );
+}
+
+/** "Also send to Akhila" buttons for everyone the guest didn't pick */
+export function alsoSendButtons(text, sentTo) {
+  return contacts
+    .filter((c) => c.name !== sentTo)
+    .map((c) =>
+      h(
+        "a",
+        { class: "btn btn-ghost", href: waLink(text, c), target: "_blank", rel: "noopener" },
+        `Also send to ${c.name}`,
+      ),
+    );
+}
 export function openWhatsApp(url) {
   if (isTouch()) {
     window.location.href = url; // same tab on phones → opens the app

@@ -109,7 +109,8 @@ From **7 February 2027** the site switches to a thank-you page by itself: the RS
 
 ## Good to know
 - The site tells search engines not to list it, so only people you send the link to can find it.
-- Guests who don't use WhatsApp see a "Call us" link (`rsvp.callNumber` in `config.js`).
+- Guests choose whether their RSVP or wish goes to Joyal or Akhila on WhatsApp, and can also send it to the other. Every reply still lands in the Google Sheet, with a "Sent to" column, so share the Sheet with each other to both see the full list. Names and numbers: `rsvp.contacts` in `config.js`.
+- Guests who don't use WhatsApp see "Call us" links for both of you.
 
 - Your WhatsApp number is visible to anyone who views the website's code. That's unavoidable with click-to-chat.
 - No guest data is stored in this repository. RSVPs go only to WhatsApp and your private Google Sheet.

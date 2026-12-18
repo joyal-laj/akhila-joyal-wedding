@@ -1,5 +1,20 @@
 import { config } from "../config.js";
-import { $, h, guestName, waLink, openWhatsApp, postToSheet, celebrate, toast, mainEvent } from "./utils.js";
+import {
+  $,
+  h,
+  guestName,
+  waLink,
+  openWhatsApp,
+  postToSheet,
+  celebrate,
+  toast,
+  mainEvent,
+  contacts,
+  contactByName,
+  telHref,
+  sendToField,
+  alsoSendButtons,
+} from "./utils.js";
 
 const RATE_KEY = "aj-last-rsvp";
 const SAVED_KEY = "aj-rsvp";
@@ -28,16 +43,19 @@ function field(id, label, input, { required = false, hint } = {}) {
   );
 }
 
-const telHref = () => `tel:+${(config.rsvp.callNumber || "").replace(/\D/g, "")}`;
-
-// "Prefer to call?" line for guests who don't use WhatsApp
+// "Not on WhatsApp?" call links for guests who don't use WhatsApp
 function callNote() {
-  if (!config.rsvp.callNumber) return null;
+  const callable = contacts.filter((c) => c.call);
+  if (!callable.length) return null;
   return h(
-    "p",
+    "div",
     { class: "call-note" },
-    "Not on WhatsApp? ",
-    h("a", { class: "call-link", href: telHref() }, `📞 Call us on ${config.rsvp.callNumber}`),
+    h("p", { style: "margin:0" }, "Not on WhatsApp? Call us:"),
+    h(
+      "p",
+      { class: "call-links" },
+      callable.map((c) => h("a", { class: "call-link", href: telHref(c) }, `📞 ${c.name} · ${c.call}`)),
+    ),
   );
 }
 
@@ -72,12 +90,16 @@ export function renderRsvp() {
         h(
           "div",
           { class: "event-actions", style: "justify-content:center" },
-          h(
-            "a",
-            { class: "btn", href: waLink(`Hi ${config.couple.displayNames}! `), target: "_blank", rel: "noopener" },
-            "Message us on WhatsApp",
+          contacts.map((c) =>
+            h(
+              "a",
+              { class: "btn", href: waLink(`Hi ${c.name}! `, c), target: "_blank", rel: "noopener" },
+              `Message ${c.name}`,
+            ),
           ),
-          config.rsvp.callNumber ? h("a", { class: "btn btn-ghost", href: telHref() }, "Call us") : null,
+          contacts
+            .filter((c) => c.call)
+            .map((c) => h("a", { class: "btn btn-ghost", href: telHref(c) }, `Call ${c.name}`)),
         ),
       ),
     );
@@ -171,6 +193,7 @@ export function renderRsvp() {
     guestsField,
     mealSet,
     field("message", "Message to the couple", message),
+    sendToField("sendto", "Send my reply to"),
     // Honeypot: hidden from people, bots fill it in
     h(
       "div",
@@ -219,6 +242,7 @@ export function renderRsvp() {
       guests,
       meal: form.meal.value,
       message: message.value.trim(),
+      sentTo: contacts.length > 1 ? form.sendto.value : contacts[0]?.name,
     };
     let first = null;
     const fail = (k, m) => {
@@ -229,8 +253,11 @@ export function renderRsvp() {
     if (d.phone.replace(/\D/g, "").length < 7) fail("phone", "Please enter a phone number we can reach you on.");
     if (!d.attending) fail("attending", "Please choose an option.");
     if (d.attending && d.attending !== "no" && !d.meal) fail("meal", "Please choose a meal preference.");
+    if (!d.sentTo) fail("sendto", "Please choose who to send your reply to.");
     if (first) {
-      const el = first === "attending" || first === "meal" ? form.querySelector(`input[name=${first}]`) : form[first];
+      const el = ["attending", "meal", "sendto"].includes(first)
+        ? form.querySelector(`input[name=${first}]`)
+        : form[first];
       el?.focus();
       return;
     }
@@ -255,13 +282,14 @@ export function renderRsvp() {
       localStorage.setItem(SAVED_KEY, JSON.stringify(d));
     } catch {}
 
-    const url = waLink(buildMessage(d));
+    const text = buildMessage(d);
+    const url = waLink(text, contactByName(d.sentTo));
     postToSheet({ type: "rsvp", ...d, guestLink: guestName, website: "" });
     openWhatsApp(url);
-    showThanks(d, url);
+    showThanks(d, url, text);
   });
 
-  function showThanks(d, url) {
+  function showThanks(d, url, text) {
     const first = d.name.split(" ")[0];
     const thanks = h(
       "div",
@@ -274,11 +302,16 @@ export function renderRsvp() {
           ? "Thank you for letting us know. You'll be in our hearts on the day."
           : "We can't wait to celebrate with you.",
       ),
-      h("p", { class: "muted" }, "WhatsApp should have opened with your RSVP — please make sure you tapped Send."),
+      h(
+        "p",
+        { class: "muted" },
+        `WhatsApp should have opened with your RSVP to ${d.sentTo || "us"} — please make sure you tapped Send.`,
+      ),
       h(
         "div",
         { class: "event-actions" },
         url ? h("a", { class: "btn", href: url, target: "_blank", rel: "noopener" }, "Open WhatsApp again") : null,
+        url && text ? alsoSendButtons(text, d.sentTo) : null,
         h(
           "button",
           {

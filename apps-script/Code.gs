@@ -16,8 +16,8 @@
 const RSVP_SHEET = "RSVPs";
 const WISH_SHEET = "Wishes";
 const MEMORY_SHEET = "Memories";
-const RSVP_HEADERS = ["Timestamp", "Name", "Phone", "Attending", "Guests", "Meal", "Message", "Invite link name"];
-const WISH_HEADERS = ["Timestamp", "Name", "Wish", "Invite link name"];
+const RSVP_HEADERS = ["Timestamp", "Name", "Phone", "Attending", "Guests", "Meal", "Message", "Sent to (WhatsApp)", "Invite link name"];
+const WISH_HEADERS = ["Timestamp", "Name", "Wish", "Sent to (WhatsApp)", "Invite link name"];
 const MEMORY_HEADERS = ["Timestamp", "Name", "Note", "Photo", "Invite link name"];
 const FOLDER_NAME = "Akhila & Joyal – Guest memories";
 
@@ -47,7 +47,13 @@ function doPost(e) {
     lock.waitLock(10000);
     try {
       if (type === "wish") {
-        sheet_(WISH_SHEET, WISH_HEADERS).appendRow([new Date(), name, clean_(data.message, 500), clean_(data.guestLink, 40)]);
+        sheet_(WISH_SHEET, WISH_HEADERS).appendRow([
+          new Date(),
+          name,
+          clean_(data.message, 500),
+          clean_(data.sentTo, 40),
+          clean_(data.guestLink, 40),
+        ]);
       } else {
         const attending = ["yes", "maybe", "no"].indexOf(data.attending) >= 0 ? data.attending : "";
         if (!attending) return ok_("invalid");
@@ -59,6 +65,7 @@ function doPost(e) {
           attending === "no" ? 0 : Math.max(1, Math.min(20, parseInt(data.guests, 10) || 1)),
           data.meal === "veg" ? "Veg" : data.meal === "non-veg" ? "Non-veg" : "",
           clean_(data.message, 500),
+          clean_(data.sentTo, 40),
           clean_(data.guestLink, 40),
         ]);
       }

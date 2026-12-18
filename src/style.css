@@ -1471,3 +1471,10 @@ textarea {
 .after-card p {
   margin: 0 0 18px;
 }
+.call-links {
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+}
