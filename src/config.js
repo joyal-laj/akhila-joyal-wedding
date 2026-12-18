@@ -9,7 +9,7 @@ export const config = {
     bride: { first: "Akhila", full: "Akhila A Unnithan" },
     groom: { first: "Joyal", full: "Joyal Laj" },
     displayNames: "Akhila & Joyal", // how names appear in big script
-    monogram: { left: "A", right: "J" }, // used on the wax seal, favicon, footer
+    monogram: { left: "A", right: "J" }, // shown as "AJ" on the wax seal, logo, footer and game cards
     tagline: "Twelve years to the day.",
     taglineSub: "6 February 2015 – 6 February 2027",
   },

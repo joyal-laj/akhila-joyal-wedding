@@ -87,12 +87,8 @@ export const guestName = (() => {
   }
 })();
 
-// ---- Monogram "A ♥ J" ----
-export const monogram = () => [
-  config.couple.monogram.left,
-  h("small", { "aria-hidden": "true" }, "♥"),
-  config.couple.monogram.right,
-];
+// ---- Monogram "AJ" ----
+export const monogram = () => [h("span", { class: "mono" }, config.couple.monogram.left + config.couple.monogram.right)];
 
 // ---- Toast ----
 let toastTimer;

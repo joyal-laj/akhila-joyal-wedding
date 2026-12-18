@@ -1468,3 +1468,9 @@ textarea {
     transform: none;
   }
 }
+
+/* Monogram "AJ" */
+.mono {
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
