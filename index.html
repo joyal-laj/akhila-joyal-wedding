@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%TITLE%</title>
+    <meta name="description" content="%DESCRIPTION%" />
+    <meta name="theme-color" content="#6B1E2E" />
+    <link rel="canonical" href="%SITE_URL%" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Link previews (WhatsApp, Facebook, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="%TITLE%" />
+    <meta property="og:description" content="%DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%TITLE%" />
+    <meta name="twitter:description" content="%DESCRIPTION%" />
+    <meta name="twitter:image" content="%SITE_URL%og-image.jpg" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap"
+    />
+
+    <script>
+      // Apply saved / system theme before paint (no flash)
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============ INTRO: wax-seal envelope ============ -->
+    <div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div class="intro-inner">
+        <p class="intro-for" id="intro-for"></p>
+        <h2 class="visually-hidden" id="intro-title">Wedding invitation</h2>
+        <div class="envelope" id="envelope">
+          <div class="env-back"></div>
+          <div class="env-card">
+            <span class="env-card-eyebrow">The wedding of</span>
+            <span class="env-card-names" data-bind="names"></span>
+            <span class="env-card-date" data-bind="short-date"></span>
+          </div>
+          <div class="env-front"></div>
+          <div class="env-flap"></div>
+          <button class="seal" id="seal" type="button" aria-label="Open the invitation">
+            <span class="seal-mono" aria-hidden="true"></span>
+          </button>
+        </div>
+        <p class="intro-hint">Tap the seal to open</p>
+        <button class="intro-skip" id="intro-skip" type="button">Skip</button>
+      </div>
+    </div>
+
+    <canvas class="leaves" id="leaves" aria-hidden="true"></canvas>
+
+    <!-- ============ NAV ============ -->
+    <header class="nav" id="nav">
+      <a class="nav-mono" href="#home" aria-label="Back to top"></a>
+      <nav aria-label="Sections">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#wedding">Wedding</a></li>
+          <li><a href="#venue">Venue</a></li>
+          <li><a href="#family">Family</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#rsvp">RSVP</a></li>
+          <li><a href="#wishes">Wishes</a></li>
+          <li><a href="#play">Play</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button
+          class="icon-btn music-btn"
+          id="music-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Play music"
+          hidden
+        >
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-note">
+            <path d="M9 18V5l11-2v13" />
+            <circle cx="6.5" cy="18" r="2.5" />
+            <circle cx="17.5" cy="16" r="2.5" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to dark mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-moon">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+          </svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-sun">
+            <circle cx="12" cy="12" r="4.2" />
+            <path
+              d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+            />
+          </svg>
+        </button>
+        <button class="icon-btn" id="share-btn" type="button" aria-label="Share the invitation">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="2.6" />
+            <circle cx="6" cy="12" r="2.6" />
+            <circle cx="18" cy="19" r="2.6" />
+            <path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" />
+          </svg>
+        </button>
+        <button
+          class="icon-btn menu-btn"
+          id="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-links"
+          aria-label="Open menu"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <!-- ============ HERO ============ -->
+      <section class="hero" id="home" aria-labelledby="hero-names">
+        <div class="hero-bg" id="hero-bg" role="img" aria-label="Akhila and Joyal"></div>
+        <div class="hero-content">
+          <p class="hero-greeting" id="hero-greeting" hidden></p>
+          <p class="eyebrow">We're getting married</p>
+          <h1 class="script hero-names" id="hero-names" data-bind="names"></h1>
+          <p class="hero-tagline" data-bind="tagline"></p>
+          <p class="hero-tagline-sub" data-bind="tagline-sub"></p>
+          <div class="hero-divider" aria-hidden="true"></div>
+          <p class="hero-date" data-bind="long-date"></p>
+          <p class="hero-time" data-bind="time-text"></p>
+          <p class="hero-venue" data-bind="venue-line"></p>
+          <div class="hero-ctas">
+            <a class="btn" href="#rsvp">RSVP</a>
+            <a class="btn btn-ghost btn-light" href="#wedding">See the details</a>
+          </div>
+        </div>
+        <a class="scroll-cue" href="#countdown" aria-label="Scroll down"><span></span></a>
+      </section>
+
+      <!-- ============ COUNTDOWN ============ -->
+      <section class="section countdown-section" id="countdown" aria-labelledby="cd-title">
+        <h2 class="section-title" id="cd-title">Counting down to forever</h2>
+        <div class="countdown" id="countdown-clock" role="timer" aria-live="off"></div>
+        <p class="countdown-note" data-bind="long-date"></p>
+      </section>
+
+      <!-- ============ STORY ============ -->
+      <section class="section" id="story" aria-labelledby="story-title">
+        <p class="eyebrow">How it began</p>
+        <h2 class="section-title" id="story-title">Our story</h2>
+        <ol class="timeline" id="story-list"></ol>
+      </section>
+
+      <!-- ============ WEDDING / EVENTS ============ -->
+      <section class="section section-tint" id="wedding" aria-labelledby="events-title">
+        <p class="eyebrow">Save the date</p>
+        <h2 class="section-title" id="events-title">The celebration</h2>
+        <div class="events" id="events"></div>
+      </section>
+
+      <!-- ============ VENUE ============ -->
+      <section class="section" id="venue" aria-labelledby="venue-title">
+        <p class="eyebrow">Finding us</p>
+        <h2 class="section-title" id="venue-title">The venue</h2>
+        <div class="venue" id="venue-box"></div>
+      </section>
+
+      <!-- ============ FAMILY ============ -->
+      <section class="section section-tint" id="family" aria-labelledby="family-title">
+        <p class="eyebrow">With the blessings of</p>
+        <h2 class="section-title" id="family-title">Our families</h2>
+        <div class="families" id="families"></div>
+      </section>
+
+      <!-- ============ GALLERY ============ -->
+      <section class="section" id="gallery" aria-labelledby="gallery-title">
+        <p class="eyebrow">Moments</p>
+        <h2 class="section-title" id="gallery-title">Gallery</h2>
+        <div class="gallery" id="gallery-grid"></div>
+      </section>
+
+      <!-- ============ RSVP ============ -->
+      <section class="section section-tint" id="rsvp" aria-labelledby="rsvp-title">
+        <p class="eyebrow">Kindly reply by <span data-bind="deadline"></span></p>
+        <h2 class="section-title" id="rsvp-title">Will you join us?</h2>
+        <div class="card rsvp-card" id="rsvp-card"></div>
+      </section>
+
+      <!-- ============ WISHES ============ -->
+      <section class="section" id="wishes" aria-labelledby="wishes-title">
+        <p class="eyebrow">Leave us a note</p>
+        <h2 class="section-title" id="wishes-title">Wishes for the couple</h2>
+        <div class="card" id="wishes-card"></div>
+      </section>
+
+      <!-- ============ PLAY ============ -->
+      <section class="section section-tint" id="play" aria-labelledby="play-title">
+        <p class="eyebrow">While you wait</p>
+        <h2 class="section-title" id="play-title">Find our pairs</h2>
+        <div class="game" id="game"></div>
+
+        <div class="lantern-box" id="lantern-box">
+          <h3 class="sub-title">Release a lantern</h3>
+          <p class="muted">Make a quiet wish for us and send it up into the autumn sky.</p>
+          <div class="sky" id="sky" aria-hidden="true"></div>
+          <button class="btn" type="button" id="lantern-btn">Release a lantern 🏮</button>
+          <p class="lantern-count muted" id="lantern-count" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <div class="footer-mono" aria-hidden="true"></div>
+      <p class="script footer-names" data-bind="names"></p>
+      <p class="footer-line">With love, and gratitude that you're part of our story.</p>
+      <p class="footer-date" data-bind="short-date"></p>
+      <a class="btn btn-ghost btn-light" href="#home">Back to top ↑</a>
+    </footer>
+
+    <audio id="song" loop preload="none"></audio>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

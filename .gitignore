@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.env*
+# Original full-size photos stay on your computer; only optimised copies (public/photos) are published
+assets/photos/
+# Never commit guest data exports
+*.csv
+*.xlsx
