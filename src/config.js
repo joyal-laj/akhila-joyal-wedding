@@ -64,7 +64,7 @@ export const config = {
   // ---- Our song (played from the official Spotify or YouTube player) ----
   // player: "spotify" or "youtube". Leave both ids "" to hide the card.
   ourSong: {
-    player: "spotify",
+    player: "youtube",
     // Spotify: the part after "track/" in the Spotify link
     spotifyTrackId: "4mOmWSdTmf6fSAibGWCKp7",
     // YouTube: the part after "v=" in the YouTube link

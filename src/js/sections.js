@@ -268,6 +268,7 @@ export function renderSong() {
     h("span", { class: "song-play-icon", "aria-hidden": "true" }),
   );
   play.addEventListener("click", () => {
+    document.dispatchEvent(new CustomEvent("aj:song-play")); // pauses background music
     const iframe = h("iframe", {
       src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`,
       title: `${song.title} — ${song.artist}`,
