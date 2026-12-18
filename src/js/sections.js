@@ -52,7 +52,10 @@ export function renderBindings() {
 export function renderHero() {
   const bg = $("#hero-bg");
   if (!hasPhoto("hero")) return;
-  bg.style.backgroundImage = `url("${photoUrl("hero")}")`;
+  // Phones get a lighter version; tablets and desktops the full-size photo
+  const small = Math.min(innerWidth, innerHeight * 0.75) <= 700;
+  const url = small ? `${import.meta.env.BASE_URL}photos/hero-md.webp` : photoUrl("hero");
+  bg.style.backgroundImage = `url("${url}")`;
 }
 
 // ---------- Countdown ----------

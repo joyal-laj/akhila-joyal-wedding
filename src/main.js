@@ -15,6 +15,8 @@ import {
 } from "./js/sections.js";
 import { renderRsvp } from "./js/rsvp.js";
 import { renderWishes } from "./js/wishes.js";
+import { renderMemories } from "./js/memories.js";
+import { applyAfterWedding } from "./js/after.js";
 import { renderGame } from "./js/game.js";
 import { initLantern } from "./js/lantern.js";
 
@@ -28,6 +30,8 @@ renderFamilies();
 renderGallery();
 renderRsvp();
 renderWishes();
+renderMemories();
+applyAfterWedding();
 renderGame();
 initLantern();
 initMusic();

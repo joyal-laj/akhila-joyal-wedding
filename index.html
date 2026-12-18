@@ -6,6 +6,8 @@
     <title>%TITLE%</title>
     <meta name="description" content="%DESCRIPTION%" />
     <meta name="theme-color" content="#6B1E2E" />
+    <!-- Keep the invitation out of search engines: only people with the link can find it -->
+    <meta name="robots" content="noindex, nofollow, noimageindex" />
     <link rel="canonical" href="%SITE_URL%" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -79,6 +81,7 @@
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#rsvp">RSVP</a></li>
           <li><a href="#wishes">Wishes</a></li>
+          <li><a href="#memories">Memories</a></li>
           <li><a href="#play">Play</a></li>
         </ul>
       </nav>
@@ -201,8 +204,18 @@
         <div class="card" id="wishes-card"></div>
       </section>
 
+      <!-- ============ MEMORIES ============ -->
+      <section class="section section-tint" id="memories" aria-labelledby="memories-title">
+        <p class="eyebrow">Captured moments</p>
+        <h2 class="section-title" id="memories-title">Share your memories</h2>
+        <p class="section-lead muted">
+          Photos with us, from college days to the big day. Send them here and we'll treasure every one.
+        </p>
+        <div class="card" id="memories-card"></div>
+      </section>
+
       <!-- ============ PLAY ============ -->
-      <section class="section section-tint" id="play" aria-labelledby="play-title">
+      <section class="section" id="play" aria-labelledby="play-title">
         <p class="eyebrow">While you wait</p>
         <h2 class="section-title" id="play-title">Find our pairs</h2>
         <div class="game" id="game"></div>

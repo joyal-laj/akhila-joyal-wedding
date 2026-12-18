@@ -1380,3 +1380,94 @@ textarea {
   font-size: 0.75rem;
   opacity: 0.7;
 }
+.call-note {
+  margin: -6px 0 0;
+  text-align: center;
+  font-size: 0.92rem;
+}
+.call-link {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Share your memories ---------- */
+.section-lead {
+  text-align: center;
+  max-width: 560px;
+  margin: -18px auto 26px;
+}
+.mem-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 26px 16px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  cursor: pointer;
+  text-align: center;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.mem-drop:hover,
+.mem-drop.is-over,
+#mem-files:focus-visible + .mem-drop {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
+}
+.mem-drop-icon {
+  font-size: 1.8rem;
+}
+.mem-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+.mem-previews:empty {
+  display: none;
+}
+.mem-thumb {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-tint);
+}
+.mem-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mem-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(30, 15, 10, 0.75);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- After the wedding ---------- */
+.after-card {
+  text-align: center;
+}
+.after-card h3 {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 2.6rem;
+  color: var(--names);
+  margin: 0 0 6px;
+  line-height: 1.25;
+}
+.after-card p {
+  margin: 0 0 18px;
+}

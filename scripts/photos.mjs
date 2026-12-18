@@ -61,6 +61,14 @@ for (const [name, file] of [...named.entries()].sort()) {
     .resize({ width: 640, height: 640, fit: "inside", withoutEnlargement: true })
     .webp({ quality: 72 })
     .toFile(path.join(OUT, `${name}-thumb.webp`));
+  if (name === "hero") {
+    // Phone-sized hero (loads much faster on mobile data)
+    await input
+      .clone()
+      .resize({ width: 1400, height: 1400, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 74 })
+      .toFile(path.join(OUT, "hero-md.webp"));
+  }
   manifest.photos[name] = { w: full.width, h: full.height };
   if (name.startsWith("gallery-")) manifest.gallery.push(name);
   console.log(`✓ ${name}.webp  (${full.width}×${full.height}, ${Math.round(full.size / 1024)} KB)`);

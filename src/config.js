@@ -57,8 +57,21 @@ export const config = {
     deadline: "2027-01-30T23:59:59+05:30",
     deadlineText: "30 January 2027",
     maxGuests: 10,
+    // "Prefer to call?" button for guests who don't use WhatsApp. "" hides it.
+    callNumber: "+91 7012738913",
     // Paste your Google Apps Script web-app URL here (see README). Leave "" to skip the Sheet backup.
     appsScriptUrl: "",
+  },
+
+  // ---- After the wedding ----
+  // From this moment the site says thank you: RSVP closes, the countdown hides,
+  // and guests are invited to share their photos. Preview any time with ?preview=after
+  afterWedding: {
+    from: "2027-02-07T00:00:00+05:30",
+    eyebrow: "Just married",
+    title: "Thank you for celebrating with us",
+    message:
+      "Your love, blessings and presence made our day unforgettable. If you took any photos, we'd treasure them — share them below.",
   },
 
   // ---- Music ---------------------------------------------------------------

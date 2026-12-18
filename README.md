@@ -67,6 +67,9 @@ If you ever edit `Code.gs`, use **Deploy → Manage deployments → ✏ Edit →
 
 Spam protection is built in: a hidden "honeypot" field catches bots, the same person can't submit twice within 30 seconds, and there's an overall cap per minute.
 
+### Guest photos ("Share your memories")
+Once the Apps Script URL is in `config.js`, guests can send up to 10 photos at a time. The site shrinks them first, then they're saved to a private Google Drive folder called **"Akhila & Joyal – Guest memories"**, with a row per photo in the **Memories** tab. Until the URL is added, that section says "Coming soon".
+
 ## 5. Test an RSVP end to end
 
 1. Open the site on your phone and tap the seal.
@@ -101,7 +104,12 @@ Wait about two minutes, then refresh the site. You can watch progress in the **A
 
 To preview on your own computer first: `npm install` (once), then `npm run dev` and open the link it prints.
 
+## After the wedding
+From **7 February 2027** the site switches to a thank-you page by itself: the RSVP form becomes a thank-you note, the countdown and calendar buttons disappear, and guests are invited to share their photos. Change the wording or the date under `afterWedding` in `config.js`. To preview it any time, add `?preview=after` to the link.
+
 ## Good to know
+- The site tells search engines not to list it, so only people you send the link to can find it.
+- Guests who don't use WhatsApp see a "Call us" link (`rsvp.callNumber` in `config.js`).
 
 - Your WhatsApp number is visible to anyone who views the website's code. That's unavoidable with click-to-chat.
 - No guest data is stored in this repository. RSVPs go only to WhatsApp and your private Google Sheet.

@@ -28,6 +28,19 @@ function field(id, label, input, { required = false, hint } = {}) {
   );
 }
 
+const telHref = () => `tel:+${(config.rsvp.callNumber || "").replace(/\D/g, "")}`;
+
+// "Prefer to call?" line for guests who don't use WhatsApp
+function callNote() {
+  if (!config.rsvp.callNumber) return null;
+  return h(
+    "p",
+    { class: "call-note" },
+    "Not on WhatsApp? ",
+    h("a", { class: "call-link", href: telHref() }, `📞 Call us on ${config.rsvp.callNumber}`),
+  );
+}
+
 function buildMessage(d) {
   const label = Object.fromEntries(ATTEND)[d.attending];
   const lines = [
@@ -57,9 +70,14 @@ export function renderRsvp() {
         h("h3", {}, "RSVPs are closed"),
         h("p", {}, "We're no longer taking replies through the website — please message us directly."),
         h(
-          "a",
-          { class: "btn", href: waLink(`Hi ${config.couple.displayNames}! `), target: "_blank", rel: "noopener" },
-          "Message us on WhatsApp",
+          "div",
+          { class: "event-actions", style: "justify-content:center" },
+          h(
+            "a",
+            { class: "btn", href: waLink(`Hi ${config.couple.displayNames}! `), target: "_blank", rel: "noopener" },
+            "Message us on WhatsApp",
+          ),
+          config.rsvp.callNumber ? h("a", { class: "btn btn-ghost", href: telHref() }, "Call us") : null,
         ),
       ),
     );
@@ -162,6 +180,7 @@ export function renderRsvp() {
     ),
     h("button", { class: "btn", type: "submit" }, "Send RSVP via WhatsApp"),
     h("p", { class: "form-note" }, "This opens WhatsApp with your reply ready — just tap Send."),
+    callNote(),
   );
 
   const toggleAttending = () => {
