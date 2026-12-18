@@ -243,6 +243,7 @@ export function renderGallery() {
 export function renderSong() {
   const song = config.ourSong;
   const section = $("#song");
+  if (song && song.player === "spotify" && song.spotifyTrackId) return renderSpotify(song);
   if (!song || !song.youtubeId) {
     section.hidden = true;
     $('a[href="#song"]')?.parentElement.remove();
@@ -291,6 +292,40 @@ export function renderSong() {
         song.film ? h("p", { class: "song-film" }, song.film) : null,
         song.note ? h("p", { class: "song-note muted" }, song.note) : null,
         h("a", { class: "song-link", href: watchUrl, target: "_blank", rel: "noopener" }, "Watch on YouTube ↗"),
+      ),
+    ),
+  );
+}
+
+function renderSpotify(song) {
+  const id = encodeURIComponent(song.spotifyTrackId);
+  const iframe = h("iframe", {
+    class: "spotify-embed",
+    src: `https://open.spotify.com/embed/track/${id}?utm_source=generator`,
+    title: `${song.title} — ${song.artist} on Spotify`,
+    allow: "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture",
+    loading: "lazy",
+    height: 352,
+  });
+  $("#song-box").replaceChildren(
+    h(
+      "div",
+      { class: "song-card song-card--spotify reveal" },
+      h(
+        "div",
+        { class: "song-info" },
+        song.note ? h("p", { class: "song-note muted" }, song.note.replace("Tap to play.", "Press play below.")) : null,
+      ),
+      h("div", { class: "spotify-wrap" }, iframe),
+      h(
+        "p",
+        { class: "spotify-hint muted" },
+        "Not signed in to Spotify? You'll hear a 30-second preview. ",
+        h(
+          "a",
+          { class: "song-link", href: `https://open.spotify.com/track/${id}`, target: "_blank", rel: "noopener" },
+          "Open the full song in Spotify ↗",
+        ),
       ),
     ),
   );

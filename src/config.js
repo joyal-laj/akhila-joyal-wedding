@@ -61,9 +61,13 @@ export const config = {
     appsScriptUrl: "",
   },
 
-  // ---- Our song (official YouTube video, played inside the page) ----
-  // To change it: paste the part after "v=" from the YouTube link. Leave youtubeId "" to hide the card.
+  // ---- Our song (played from the official Spotify or YouTube player) ----
+  // player: "spotify" or "youtube". Leave both ids "" to hide the card.
   ourSong: {
+    player: "spotify",
+    // Spotify: the part after "track/" in the Spotify link
+    spotifyTrackId: "4mOmWSdTmf6fSAibGWCKp7",
+    // YouTube: the part after "v=" in the YouTube link
     title: "Mental Manadhil",
     artist: "A.R. Rahman & Jonita Gandhi",
     film: "From O Kadhal Kanmani",
