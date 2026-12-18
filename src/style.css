@@ -1390,8 +1390,12 @@ textarea {
   margin: 0 auto 6px;
   border-radius: 50%;
   border: 1.5px solid #f4d79a;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1;
+  padding-top: 4px;
   font-family: var(--script);
   font-size: 1.8rem;
   color: #f4d79a;
