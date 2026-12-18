@@ -75,5 +75,5 @@ export const config = {
 
   // ---- Memory game ---------------------------------------------------------
   // Which 8 gallery photos to use for "Find our pairs" (numbers of gallery-XX).
-  gamePhotos: [1, 2, 3, 4, 5, 6, 7, 8],
+  gamePhotos: [9, 18, 8, 13, 19, 14, 2, 12],
 };

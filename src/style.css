@@ -503,7 +503,7 @@ textarea {
   inset: -4%;
   background-color: #6b2a1c;
   background-size: cover;
-  background-position: center;
+  background-position: center 62%;
   z-index: -1;
 }
 .hero-bg::after {
@@ -511,11 +511,12 @@ textarea {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at center, rgba(40, 15, 8, 0.35), rgba(40, 15, 8, 0.75)),
-    linear-gradient(180deg, rgba(74, 22, 34, 0.35), rgba(60, 20, 10, 0.65));
+    radial-gradient(ellipse at center, rgba(40, 15, 8, 0.42), rgba(40, 15, 8, 0.2) 75%),
+    linear-gradient(180deg, rgba(60, 20, 12, 0.35), rgba(50, 18, 10, 0.25) 45%, rgba(50, 18, 10, 0.6));
 }
 .hero-content {
   max-width: 760px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.45);
 }
 .hero-greeting {
   font-family: var(--serif);
@@ -540,7 +541,7 @@ textarea {
   line-height: 1.15;
   margin: 0.05em 0 0.1em;
   color: #fff6ea;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
 }
 .hero-tagline {
   font-family: var(--serif);

@@ -31,7 +31,6 @@ Tips:
 1. Put your **original** photos (JPG/PNG straight from your phone is fine) in the folder **`assets/photos/`**.
    Name these ones exactly:
    - `hero.jpg`: the big background photo at the top (landscape works best)
-   - `couple.jpg`: a photo of the two of you (optional)
    - **Every other photo** (any name) goes into the gallery automatically. Up to 25 is fine.
 2. Run:
    ```

@@ -3,7 +3,7 @@
 //   2. Run:  npm run photos
 // Writes small WebP files to public/photos/ and a list to src/photos.json.
 //
-// Special names: hero, couple.
+// Special name: hero (the big photo at the top).
 // gallery-01, gallery-02 … keep their number. Any other file name is
 // added to the gallery automatically (in alphabetical order).
 
@@ -15,7 +15,7 @@ import path from "node:path";
 const SRC = "assets/photos";
 const OUT = "public/photos";
 const MANIFEST = "src/photos.json";
-const SPECIAL = ["hero", "couple"];
+const SPECIAL = ["hero"];
 
 if (!existsSync(SRC)) {
   console.error(`No ${SRC}/ folder found. Create it and add your photos.`);
