@@ -80,10 +80,6 @@ export function initMusic() {
     b.hidden = true;
   });
   b.addEventListener("click", () => (a.paused ? play() : pause()));
-  // When a guest plays "Our song" (YouTube), fade out the background music so they don't clash
-  document.addEventListener("aj:song-play", () => {
-    if (!a.paused) pause(false);
-  });
   // Pause in background tabs, resume on return
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && !a.paused) {

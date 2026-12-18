@@ -12,7 +12,6 @@ import {
   renderVenue,
   renderFamilies,
   renderGallery,
-  renderSong,
 } from "./js/sections.js";
 import { renderRsvp } from "./js/rsvp.js";
 import { renderWishes } from "./js/wishes.js";
@@ -27,7 +26,6 @@ renderEvents();
 renderVenue();
 renderFamilies();
 renderGallery();
-renderSong();
 renderRsvp();
 renderWishes();
 renderGame();

@@ -61,21 +61,6 @@ export const config = {
     appsScriptUrl: "",
   },
 
-  // ---- Our song (played from the official Spotify or YouTube player) ----
-  // player: "spotify" or "youtube". Leave both ids "" to hide the card.
-  ourSong: {
-    player: "youtube",
-    // Spotify: the part after "track/" in the Spotify link
-    spotifyTrackId: "4mOmWSdTmf6fSAibGWCKp7",
-    // YouTube: the part after "v=" in the YouTube link
-    title: "Mental Manadhil",
-    artist: "A.R. Rahman & Jonita Gandhi",
-    film: "From O Kadhal Kanmani",
-    youtubeId: "ryD8BqVexJI",
-    note: "A song close to our hearts. Tap to play.",
-    coverZoom: 1.32, // zooms the preview image to hide the film's black bars (1 = no zoom)
-  },
-
   // ---- Music ---------------------------------------------------------------
   music: {
     file: "audio/song.mp3", // put your song at public/audio/song.mp3
