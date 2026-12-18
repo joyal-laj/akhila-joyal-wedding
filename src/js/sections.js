@@ -90,40 +90,6 @@ export function renderCountdown() {
   tick();
 }
 
-// ---------- Story ----------
-export function renderStory() {
-  $("#story-list").replaceChildren(
-    ...config.story.map((s) =>
-      h(
-        "li",
-        { class: "tl-item reveal" },
-        h(
-          "article",
-          { class: "tl-card" },
-          hasPhoto(s.photo)
-            ? h("img", {
-                class: "tl-photo",
-                src: photoUrl(s.photo, true),
-                alt: s.title,
-                loading: "lazy",
-                decoding: "async",
-                width: 640,
-                height: 400,
-              })
-            : null,
-          h(
-            "div",
-            { class: "tl-body" },
-            h("span", { class: "tl-when" }, s.when),
-            h("h3", { class: "tl-title" }, s.title),
-            h("p", { class: "tl-text" }, s.text),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
 // ---------- Events ----------
 export function renderEvents() {
   $("#events").replaceChildren(

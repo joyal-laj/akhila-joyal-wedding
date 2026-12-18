@@ -14,7 +14,6 @@ Open **`src/config.js`**. Everything you'd ever want to change is in that one fi
 | What | Where in `config.js` |
 |---|---|
 | Names, monogram, tagline | `couple` |
-| "Our story" text | `story` (one block per step) |
 | Date, time, venue, address, Maps link, dress code | `events` |
 | Families | `families` |
 | WhatsApp number, RSVP deadline, max guests | `rsvp` |
@@ -33,7 +32,6 @@ Tips:
    Name these ones exactly:
    - `hero.jpg`: the big background photo at the top (landscape works best)
    - `couple.jpg`: a photo of the two of you (optional)
-   - `story-1.jpg`, `story-2.jpg`, `story-3.jpg`: one for each step of "Our story" (2014 / 2015 / 2027)
    - **Every other photo** (any name) goes into the gallery automatically. Up to 25 is fine.
 2. Run:
    ```

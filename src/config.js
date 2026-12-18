@@ -14,28 +14,6 @@ export const config = {
     taglineSub: "6 February 2015 – 6 February 2027",
   },
 
-  // ---- Our story (shown as a timeline) ------------------------------------
-  story: [
-    {
-      when: "2014",
-      title: "Same college, same batch, same class",
-      text: "We walked into Sree Buddha College of Engineering as strangers and found ourselves in the same batch and the very same classroom. Lectures, labs and late assignments slowly turned into a friendship neither of us expected.",
-      photo: "story-1",
-    },
-    {
-      when: "6 February 2015",
-      title: "The day it became love",
-      text: "Somewhere between classes and conversations, friendship quietly became something more. On 6 February 2015 we fell in love — and it has been the two of us ever since.",
-      photo: "story-2",
-    },
-    {
-      when: "6 February 2027",
-      title: "Twelve years to the day",
-      text: "Exactly twelve years later, on the same date that started it all, we will say our vows. We couldn't imagine celebrating it without you.",
-      photo: "story-3",
-    },
-  ],
-
   // ---- Events --------------------------------------------------------------
   // Times are written with the India time-zone offset (+05:30). Keep that part.
   timezoneLabel: "IST",

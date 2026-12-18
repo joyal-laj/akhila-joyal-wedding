@@ -8,7 +8,6 @@ import {
   renderBindings,
   renderHero,
   renderCountdown,
-  renderStory,
   renderEvents,
   renderVenue,
   renderFamilies,
@@ -23,7 +22,6 @@ import { initLantern } from "./js/lantern.js";
 renderBindings();
 renderHero();
 renderCountdown();
-renderStory();
 renderEvents();
 renderVenue();
 renderFamilies();
