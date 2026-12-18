@@ -62,7 +62,7 @@ export const config = {
     deadlineText: "30 January 2027",
     maxGuests: 10,
     // Paste your Google Apps Script web-app URL here (see README). Leave "" to skip the Sheet backup.
-    appsScriptUrl: "",
+    appsScriptUrl: "https://script.google.com/macros/s/AKfycby-DXpM8_Z3MNDLIaWBC1cLbEOToktIOlHI4J6KNOBv2v6OOc68PR0GTif76-WoobSj2Q/exec",
   },
 
   // ---- After the wedding ----
