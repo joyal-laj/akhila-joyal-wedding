@@ -2,7 +2,7 @@ import { config } from "../config.js";
 import { $, assetUrl } from "./utils.js";
 
 const KEY = "aj-music";
-const audio = () => $("#song");
+const audio = () => $("#bg-music");
 const btn = () => $("#music-btn");
 let fadeRaf;
 let wantPlaying = false;

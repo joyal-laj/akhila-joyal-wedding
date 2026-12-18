@@ -33,6 +33,11 @@ export function renderBindings() {
     deadline: c.rsvp.deadlineText,
   };
   $$("[data-bind]").forEach((el) => (el.textContent = values[el.dataset.bind] ?? ""));
+  if (c.music.credit) {
+    const cr = $("#music-credit");
+    cr.textContent = c.music.credit;
+    cr.hidden = false;
+  }
   $$(".seal-mono, .nav-mono, .footer-mono").forEach((el) => el.replaceChildren(...monogram()));
 
   if (guestName) {

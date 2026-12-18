@@ -80,6 +80,8 @@ export const config = {
   music: {
     file: "audio/song.mp3", // put your song at public/audio/song.mp3
     volume: 0.6,
+    // Shown small in the footer. Pixabay doesn't require credit, but artists appreciate it. "" hides it.
+    credit: "Background music: “Invitation Wedding” by Leberch (Pixabay)",
   },
 
   // ---- Website / sharing ---------------------------------------------------

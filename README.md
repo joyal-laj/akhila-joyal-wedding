@@ -41,7 +41,7 @@ Tips:
 
 ## 3. The song
 
-Put your MP3 at **`public/audio/song.mp3`**. Please use a track you have the rights to use: your own recording, a royalty-free track or a licensed one.
+Your background track (“Invitation Wedding” by Leberch, from Pixabay) is at **`public/audio/song.mp3`**. To change it, replace that file and update `music.credit` in `config.js`. Please use a track you have the rights to use: your own recording, a royalty-free track or a licensed one.
 The music button only appears once the file is there. The song starts when a guest taps the wax seal (browsers don't allow music to start before a tap).
 
 ## 4. Google Sheet backup for RSVPs and wishes (about 10 minutes, once)
