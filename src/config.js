@@ -61,6 +61,17 @@ export const config = {
     appsScriptUrl: "",
   },
 
+  // ---- Our song (official YouTube video, played inside the page) ----
+  // To change it: paste the part after "v=" from the YouTube link. Leave youtubeId "" to hide the card.
+  ourSong: {
+    title: "Mental Manadhil",
+    artist: "A.R. Rahman & Jonita Gandhi",
+    film: "From O Kadhal Kanmani",
+    youtubeId: "ryD8BqVexJI",
+    note: "A song close to our hearts. Tap to play.",
+    coverZoom: 1.32, // zooms the preview image to hide the film's black bars (1 = no zoom)
+  },
+
   // ---- Music ---------------------------------------------------------------
   music: {
     file: "audio/song.mp3", // put your song at public/audio/song.mp3

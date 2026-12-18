@@ -238,3 +238,60 @@ export function renderGallery() {
     lb.init();
   });
 }
+
+// ---------- Our song (YouTube, loads only when tapped) ----------
+export function renderSong() {
+  const song = config.ourSong;
+  const section = $("#song");
+  if (!song || !song.youtubeId) {
+    section.hidden = true;
+    $('a[href="#song"]')?.parentElement.remove();
+    return;
+  }
+  const id = encodeURIComponent(song.youtubeId);
+  const watchUrl = `https://www.youtube.com/watch?v=${id}`;
+  const frame = h("div", { class: "song-frame" });
+  const play = h(
+    "button",
+    { class: "song-play", type: "button", "aria-label": `Play ${song.title} on YouTube` },
+    h("img", {
+      src: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      alt: "",
+      loading: "lazy",
+      decoding: "async",
+      width: 480,
+      height: 360,
+      style: `transform: scale(${song.coverZoom || 1})`,
+      onerror: (e) => e.target.remove(),
+    }),
+    h("span", { class: "song-play-icon", "aria-hidden": "true" }),
+  );
+  play.addEventListener("click", () => {
+    const iframe = h("iframe", {
+      src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`,
+      title: `${song.title} — ${song.artist}`,
+      allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+      allowfullscreen: true,
+      referrerpolicy: "strict-origin-when-cross-origin",
+    });
+    frame.replaceChildren(iframe);
+    iframe.focus();
+  });
+  frame.append(play);
+  $("#song-box").replaceChildren(
+    h(
+      "div",
+      { class: "song-card reveal" },
+      frame,
+      h(
+        "div",
+        { class: "song-info" },
+        h("p", { class: "song-title" }, song.title),
+        h("p", { class: "song-artist" }, song.artist),
+        song.film ? h("p", { class: "song-film" }, song.film) : null,
+        song.note ? h("p", { class: "song-note muted" }, song.note) : null,
+        h("a", { class: "song-link", href: watchUrl, target: "_blank", rel: "noopener" }, "Watch on YouTube ↗"),
+      ),
+    ),
+  );
+}
