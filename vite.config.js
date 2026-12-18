@@ -2,9 +2,9 @@ import { defineConfig } from "vite";
 import { config } from "./src/config.js";
 import { buildIcs } from "./src/js/ics.js";
 
-// Base path for GitHub Pages: https://joyal-laj.github.io/akhilajoyal-wedding/
+// Base path for GitHub Pages: https://joyal-laj.github.io/akhila-joyal-wedding/
 // If you ever switch to a custom domain, change this to "/".
-const base = "/akhilajoyal-wedding/";
+const base = "/akhila-joyal-wedding/";
 
 const c = config;
 const ev = c.events.find((e) => e.id === c.countdownEventId) || c.events[0];

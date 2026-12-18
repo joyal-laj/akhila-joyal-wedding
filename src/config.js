@@ -86,7 +86,7 @@ export const config = {
 
   // ---- Website / sharing ---------------------------------------------------
   site: {
-    url: "https://joyal-laj.github.io/akhilajoyal-wedding/",
+    url: "https://joyal-laj.github.io/akhila-joyal-wedding/",
     shareText: "You're invited to the wedding of Akhila & Joyal — 6 February 2027, Divya Auditorium, Mavelikara. 💛",
   },
 

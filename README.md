@@ -1,6 +1,6 @@
 # Akhila & Joyal: wedding invitation website
 
-Live at **https://joyal-laj.github.io/akhilajoyal-wedding/**
+Live at **https://joyal-laj.github.io/akhila-joyal-wedding/**
 
 Every time you push a change to GitHub, the site rebuilds and updates itself within about two minutes.
 You don't need to deploy anything by hand.
@@ -82,8 +82,8 @@ After **30 January 2027** the form closes automatically and guests see "please m
 Add `?guest=Name` to the end of the link:
 
 ```
-https://joyal-laj.github.io/akhilajoyal-wedding/?guest=Rahul
-https://joyal-laj.github.io/akhilajoyal-wedding/?guest=Anu%20%26%20Family
+https://joyal-laj.github.io/akhila-joyal-wedding/?guest=Rahul
+https://joyal-laj.github.io/akhila-joyal-wedding/?guest=Anu%20%26%20Family
 ```
 
 The envelope then says "For Rahul", the page says "Dear Rahul," and the RSVP name is pre-filled.
