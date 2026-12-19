@@ -55,7 +55,9 @@ function callNote() {
     h(
       "p",
       { class: "call-links" },
-      callable.map((c) => h("a", { class: "call-link", href: telHref(c) }, `📞 ${c.label} · ${c.number}`)),
+      callable.map((c) =>
+        h("a", { class: "call-link", href: telHref(c) }, `📞 ${c.label} · ${c.number}${c.note ? ` (${c.note})` : ""}`),
+      ),
     ),
   );
 }
@@ -98,7 +100,9 @@ export function renderRsvp() {
               `Message ${c.name}`,
             ),
           ),
-          callNumbers.map((c) => h("a", { class: "btn btn-ghost", href: telHref(c) }, `Call ${c.label}`)),
+          callNumbers.map((c) =>
+            h("a", { class: "btn btn-ghost", href: telHref(c) }, `Call ${c.label}${c.note ? ` (${c.note})` : ""}`),
+          ),
         ),
       ),
     );

@@ -60,7 +60,7 @@ export const config = {
     // "Call us" options, shown in this order. Add, remove or relabel freely.
     callNumbers: [
       { label: "Joyal", number: "+91 7012738913" },
-      { label: "Joyal (UK)", number: "+44 7776631005" },
+      { label: "Joyal", number: "+44 7776631005", note: "UK" }, // note shows after the number
       { label: "Akhila", number: "+44 7824076215" },
     ],
     // Last moment RSVPs are accepted (India time).
