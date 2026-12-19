@@ -51,7 +51,8 @@ const digits = (n) => String(n || "").replace(/\D/g, "");
 export const contactByName = (name) => contacts.find((c) => c.name === name) || contacts[0];
 export const waLink = (text, contact = contacts[0]) =>
   `https://wa.me/${digits(contact.whatsapp)}?text=${encodeURIComponent(text)}`;
-export const telHref = (contact) => `tel:+${digits(contact.call)}`;
+export const callNumbers = config.rsvp.callNumbers || [];
+export const telHref = (c) => `tel:+${digits(c.number)}`;
 
 /** "Send my reply to: Joyal / Akhila" choice, shared by the RSVP and wishes forms */
 export function sendToField(id, legend) {

@@ -12,6 +12,7 @@ import {
   contacts,
   contactByName,
   telHref,
+  callNumbers,
   sendToField,
   alsoSendButtons,
 } from "./utils.js";
@@ -45,7 +46,7 @@ function field(id, label, input, { required = false, hint } = {}) {
 
 // "Not on WhatsApp?" call links for guests who don't use WhatsApp
 function callNote() {
-  const callable = contacts.filter((c) => c.call);
+  const callable = callNumbers;
   if (!callable.length) return null;
   return h(
     "div",
@@ -54,7 +55,7 @@ function callNote() {
     h(
       "p",
       { class: "call-links" },
-      callable.map((c) => h("a", { class: "call-link", href: telHref(c) }, `📞 ${c.name} · ${c.call}`)),
+      callable.map((c) => h("a", { class: "call-link", href: telHref(c) }, `📞 ${c.label} · ${c.number}`)),
     ),
   );
 }
@@ -97,9 +98,7 @@ export function renderRsvp() {
               `Message ${c.name}`,
             ),
           ),
-          contacts
-            .filter((c) => c.call)
-            .map((c) => h("a", { class: "btn btn-ghost", href: telHref(c) }, `Call ${c.name}`)),
+          callNumbers.map((c) => h("a", { class: "btn btn-ghost", href: telHref(c) }, `Call ${c.label}`)),
         ),
       ),
     );

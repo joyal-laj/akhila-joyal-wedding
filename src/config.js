@@ -51,18 +51,25 @@ export const config = {
 
   // ---- RSVP ----------------------------------------------------------------
   rsvp: {
-    // Who guests can send their RSVP / wish to on WhatsApp, and call.
+    // Who guests can send their RSVP / wish to on WhatsApp.
     // Numbers in international format. They are visible to anyone viewing the site source.
     contacts: [
-      { name: "Joyal", whatsapp: "+91 7012738913", call: "+91 7012738913" },
-      { name: "Akhila", whatsapp: "+44 7824076215", call: "+44 7824076215" },
+      { name: "Joyal", whatsapp: "+91 7012738913" },
+      { name: "Akhila", whatsapp: "+44 7824076215" },
+    ],
+    // "Call us" options, shown in this order. Add, remove or relabel freely.
+    callNumbers: [
+      { label: "Joyal", number: "+91 7012738913" },
+      { label: "Joyal (UK)", number: "+44 7776631005" },
+      { label: "Akhila", number: "+44 7824076215" },
     ],
     // Last moment RSVPs are accepted (India time).
     deadline: "2027-01-30T23:59:59+05:30",
     deadlineText: "30 January 2027",
     maxGuests: 10,
     // Paste your Google Apps Script web-app URL here (see README). Leave "" to skip the Sheet backup.
-    appsScriptUrl: "https://script.google.com/macros/s/AKfycby-DXpM8_Z3MNDLIaWBC1cLbEOToktIOlHI4J6KNOBv2v6OOc68PR0GTif76-WoobSj2Q/exec",
+    appsScriptUrl:
+      "https://script.google.com/macros/s/AKfycby-DXpM8_Z3MNDLIaWBC1cLbEOToktIOlHI4J6KNOBv2v6OOc68PR0GTif76-WoobSj2Q/exec",
   },
 
   // ---- After the wedding ----
