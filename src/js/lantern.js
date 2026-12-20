@@ -23,10 +23,11 @@ export function initLantern() {
     sky.append(l);
     const H = sky.clientHeight;
     if (reducedMotion()) {
+      // Calmer for "Reduce Motion": a slow, straight rise with no sway or flicker
       gsap.fromTo(
         l,
-        { opacity: 0 },
-        { opacity: 1, duration: 0.6, yoyo: true, repeat: 1, repeatDelay: 1.5, onComplete: () => l.remove() },
+        { y: 0, scale: 1, opacity: 1 },
+        { y: -(H + 30), scale: 0.6, duration: 10, ease: "power1.in", onComplete: () => l.remove() },
       );
     } else {
       const drift = (Math.random() - 0.5) * 120;
@@ -49,8 +50,9 @@ export function initLantern() {
     show();
   });
   // A couple of lanterns already floating when the section is reached
+  // (not with "Reduce Motion": then lanterns only rise when the guest taps)
   const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
+    if (!e.isIntersecting || reducedMotion()) return;
     io.disconnect();
     release();
     setTimeout(release, 1400);

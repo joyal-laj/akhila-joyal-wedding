@@ -22,12 +22,26 @@ export function initIntro(onOpen) {
     done = true;
     onOpen(withMusic); // synchronous, inside the user gesture
 
-    if (reducedMotion() || !withMusic) {
+    // "Skip" goes straight in
+    if (!withMusic) {
       gsap.to(intro, { opacity: 0, duration: 0.3, onComplete: finish });
       return;
     }
     seal.style.animation = "none";
     const tl = gsap.timeline({ onComplete: finish });
+
+    // Phones with "Reduce Motion" on (common on iPhones) get a calmer opening:
+    // no bounce and no zoom, but the flap still opens and the card still rises.
+    if (reducedMotion()) {
+      tl.to(".intro-hint, .intro-skip, .intro-for", { opacity: 0, duration: 0.3 }, 0)
+        .to(seal, { opacity: 0, duration: 0.45, ease: "power1.out" }, 0)
+        .to(".env-flap", { rotateX: 180, duration: 0.8, ease: "power1.inOut" }, 0.35)
+        .set(".env-flap", { zIndex: 0 }, 0.75)
+        .to(".env-card", { yPercent: -50, duration: 1, ease: "power1.out" }, 0.95)
+        .to(intro, { opacity: 0, duration: 0.7, ease: "power1.inOut" }, "+=0.6");
+      return;
+    }
+
     tl.to(".intro-hint, .intro-skip, .intro-for", { opacity: 0, duration: 0.3 }, 0)
       .to(seal, { scale: 1.18, duration: 0.15, ease: "power1.out" }, 0)
       .to(seal, { scale: 0, rotate: -40, opacity: 0, duration: 0.35, ease: "back.in(2)" })
